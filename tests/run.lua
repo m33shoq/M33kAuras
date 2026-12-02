@@ -28,6 +28,7 @@ local tests = {
   "character_stats_test.lua",
   "common_options_test.lua",
   "cooldown_test.lua",
+  "crowd_control_test.lua",
   "encounter_browser_test.lua",
   "encounter_reference_test.lua",
   "encounter_start_test.lua",

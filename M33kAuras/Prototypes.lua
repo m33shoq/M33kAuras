@@ -8953,6 +8953,7 @@ Private.event_prototypes = {
     type = "unit",
     events = {
       ["events"] = {
+        "LOSS_OF_CONTROL_ADDED",
         "LOSS_OF_CONTROL_UPDATE",
         "PLAYER_ENTERING_WORLD"
       }
@@ -8968,18 +8969,45 @@ Private.event_prototypes = {
           local inverse = %s
           local use_interruptSchool = %s
           local interruptSchool = tonumber(%q)
-          local duration, expirationTime, spellName, icon, spellName, spellId, locType, lockoutSchool, name, _
+          local filterKnown = true
+          local duration, durationObject, expirationTime, spellName, icon, spellId, locType, lockoutSchool, name
+          local progressType = 'timed'
           for i = 1, C_LossOfControl.GetActiveLossOfControlDataCount() do
             local data = C_LossOfControl.GetActiveLossOfControlData(i)
             if data then
-              if (not use_controlType)
-              or (data.locType == controlType and (controlType ~= "SCHOOL_INTERRUPT" or ((not use_interruptSchool) or bit.band(data.lockoutSchool, interruptSchool) > 0)))
-              then
+              local matches = true
+              if use_controlType then
+                if issecretvalue(data.locType) then
+                  filterKnown, matches = false, false
+                elseif data.locType ~= controlType then
+                  matches = false
+                elseif controlType == "SCHOOL_INTERRUPT" and use_interruptSchool then
+                  if issecretvalue(data.lockoutSchool) then
+                    filterKnown, matches = false, false
+                  else
+                    matches = bit.band(data.lockoutSchool, interruptSchool) > 0
+                  end
+                end
+              end
+              if matches then
                 spellId = data.spellID
-                spellName, _, icon = Private.ExecEnv.GetSpellInfo(data.spellID)
-                duration = data.duration
-                if data.startTime and data.duration then
-                  expirationTime = data.startTime + data.duration
+                spellName = Private.ExecEnv.GetSpellName(spellId)
+                icon = data.iconTexture
+                if M33kAuras.IsRetail() or M33kAuras.IsForever() then
+                  durationObject = C_LossOfControl.GetActiveLossOfControlDuration("player", i)
+                  if durationObject then
+                    if durationObject:HasSecretValues() then
+                      progressType = 'durationObject'
+                    else
+                      duration = durationObject:GetTotalDuration()
+                      expirationTime = durationObject:GetEndTime()
+                    end
+                  end
+                else
+                  duration = data.duration
+                  if data.startTime and duration then
+                    expirationTime = data.startTime + duration
+                  end
                 end
                 locType = data.locType
                 lockoutSchool = data.lockoutSchool
@@ -9000,6 +9028,12 @@ Private.event_prototypes = {
       return ret
     end,
     args = {
+      {
+        name = "secretFiltersDescription",
+        type = "description",
+        display = "|cffffd200" .. L["Secret values"] .. "|r",
+        text = L["When loss-of-control information is secret, type and interrupt-school filters cannot match, including with Inverse enabled. Leave them unchecked to display the effect and its progress."],
+      },
       {
         name = "controlType",
         display = L["Specific Type"],
@@ -9059,7 +9093,7 @@ Private.event_prototypes = {
         name = "lockoutSchool",
         display = L["Interrupted School Text"],
         hidden = true,
-        init = "lockoutSchool and lockoutSchool > 0 and GetSchoolString(lockoutSchool) or nil",
+        init = "not issecretvalue(lockoutSchool) and lockoutSchool and lockoutSchool > 0 and GetSchoolString(lockoutSchool) or nil",
         store = true,
         test = "true",
       },
@@ -9076,6 +9110,12 @@ Private.event_prototypes = {
         test = "true",
       },
       {
+        name = "durationObject",
+        hidden = true,
+        store = true,
+        test = "true",
+      },
+      {
         name = "expirationTime",
         hidden = true,
         store = true,
@@ -9084,13 +9124,13 @@ Private.event_prototypes = {
       {
         name = "progressType",
         hidden = true,
-        init = "'timed'",
+        init = "progressType",
         store = true,
         test = "true",
       },
       {
         hidden = true,
-        test = "inverse ~= show",
+        test = "(show or filterKnown) and inverse ~= show",
       },
     },
     automaticrequired = true,
