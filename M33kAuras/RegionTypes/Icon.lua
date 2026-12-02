@@ -462,7 +462,7 @@ local function modify(parent, region, data)
     -- If cooldown.inverse == true then effectiveReverse = inverse
     local effectiveReverse = not region.inverseDirection == not cooldown.inverse
     cooldown:SetReverse(effectiveReverse)
-    if (cooldown.expirationTime and cooldown.duration and cooldown:IsShown()) then
+    if cooldown.expirationTime and cooldown.duration then
       -- WORKAROUND SetReverse not applying until next frame
       cooldown:SetCooldown(0, 0)
       cooldown:SetCooldown(cooldown.expirationTime - cooldown.duration,
@@ -614,18 +614,18 @@ local function modify(parent, region, data)
   cooldown:Hide()
   if(data.cooldown) then
     function region:UpdateValue()
+      -- reset timed values
+      cooldown.expirationTime = nil
+      cooldown.duration = nil
+      cooldown.modRate = nil
+
       if hasanysecretvalues(self.value, self.total) then
         cooldown:Hide()
         return
       end
 
-      -- reset timed values
-      cooldown.expirationTime = nil
-      cooldown.duration = nil
-
       cooldown.value = self.value
       cooldown.total = self.total
-      cooldown.modRate = nil
       if (self.value >= 0 and self.value <= self.total) then
         cooldown:Show()
         cooldown:SetAlpha(1)
@@ -653,9 +653,9 @@ local function modify(parent, region, data)
         cooldown:SetCooldown(self.expirationTime - self.duration, self.duration,
                              cooldown.useCooldownModRate and self.modRate or nil)
       else
-        cooldown.expirationTime = self.expirationTime
-        cooldown.duration = self.duration
-        cooldown.modRate = self.modRate
+        cooldown.expirationTime = nil
+        cooldown.duration = nil
+        cooldown.modRate = nil
         cooldown:Hide();
       end
     end
