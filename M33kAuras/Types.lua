@@ -3500,13 +3500,26 @@ if not (M33kAuras.IsClassicEra() or M33kAuras.IsForever()) then
     [231] = unused, -- normal raid dungeon
     [232] = unused, -- event party
     [233] = L["Raid (Mythic Flex)"],
+    [234] = unused, -- Veteran Raid
     [236] = L["Lorewalking"],
     [237] = M33kAuras.IsMists() and L["Dungeon (Celestial)"] or unused,
+    [238] = unused, -- Heroic Raid
+    [239] = unused, -- Mythic Raid
+    [240] = unused, -- Normal Raid
+    [241] = unused, -- Lorewalking Raid
+    [245] = unused, -- Decorator Duel Scenario
+    [247] = unused, -- Decorator Duel Scenario
+    [248] = unused, -- RENAME Event Scenario
+    [250] = unused, -- World Raid
+    [251] = unused, -- Decorator Duel Scenario
+    [253] = unused, -- Decorator Duel Scenario
+    [254] = unused, -- Scenario
+    [257] = unused, -- Timewalking Raid
   }
 
   Private.instance_difficulty_types[0] =L["None"]
 
-  for i = 1, 240 do
+  for i = 1, 300 do
     local name, type = GetDifficultyInfo(i)
     if name then
       if instance_difficulty_names[i] then
