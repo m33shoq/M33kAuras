@@ -17,7 +17,7 @@ local setAll = OptionsPrivate.commonOptions.CreateSetAll("action", getAll)
 local dynamicTextInputs = {}
 
 local RestrictedChannelCheck = function(data)
-  return data.message_type == "SAY" or data.message_type == "YELL" or data.message_type == "SMARTRAID"
+  return data.message_type == "SAY" or data.message_type == "YELL" or data.message_type == "EMOTE" or data.message_type == "SMARTRAID"
 end
 
 --- @type number? the time at which the last sound was played, so that we don't play
@@ -127,7 +127,7 @@ function OptionsPrivate.GetActionOptions(data)
       start_message_warning = {
         type = "description",
         width = M33kAuras.doubleWidth,
-        name = L["Note: Automated Messages to SAY and YELL are blocked outside of Instances."],
+        name = L["Note: Automated Messages to SAY, YELL, and EMOTE are blocked outside of Instances."],
         order = 2.5,
         hidden = function() return not RestrictedChannelCheck(data.actions.start) end
       },
@@ -652,7 +652,7 @@ function OptionsPrivate.GetActionOptions(data)
       finish_message_warning = {
         type = "description",
         width = M33kAuras.doubleWidth,
-        name = L["Note: Automated Messages to SAY and YELL are blocked outside of Instances."],
+        name = L["Note: Automated Messages to SAY, YELL, and EMOTE are blocked outside of Instances."],
         order = 22.5,
         hidden = function() return not RestrictedChannelCheck(data.actions.finish) end
       },

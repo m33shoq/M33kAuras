@@ -26,6 +26,7 @@ local tests = {
   "aura_scan_test.lua",
   "aura_group_recovery_test.lua",
   "character_stats_test.lua",
+  "chat_action_test.lua",
   "common_options_test.lua",
   "cooldown_test.lua",
   "crowd_control_test.lua",

@@ -3796,7 +3796,7 @@ function Private.HandleChatAction(message_type, message, message_dest, message_d
         pcall(function() SendChatMessage(message, "SAY") end)
       end
     end
-  elseif(message_type == "SAY" or message_type == "YELL") then
+  elseif(message_type == "SAY" or message_type == "YELL" or message_type == "EMOTE") then
     if IsInInstance() then
       pcall(function() SendChatMessage(message, message_type, nil, nil) end)
     end
