@@ -33,6 +33,7 @@ local tests = {
   "encounter_browser_test.lua",
   "encounter_reference_test.lua",
   "encounter_start_test.lua",
+  "frame_strata_test.lua",
   "health_test.lua",
   "instance_test.lua",
   "pvp_flag_test.lua",

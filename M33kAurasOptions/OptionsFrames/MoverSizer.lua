@@ -1212,6 +1212,9 @@ local function ConstructMoverSizer(parent)
     frame:SetPoint("TOPRIGHT", mover, "TOPRIGHT", 8, 8)
     frame:ScaleCorners(region:GetWidth(), region:GetHeight())
     local regionStrata = region:GetFrameStrata()
+    if issecretvalue(regionStrata) then
+      regionStrata = "HIGH"
+    end
     if regionStrata then
       local strata = math.min(tIndexOf(OptionsPrivate.Private.frame_strata_types, regionStrata) + 1, 9)
       frame:SetFrameStrata(OptionsPrivate.Private.frame_strata_types[strata])

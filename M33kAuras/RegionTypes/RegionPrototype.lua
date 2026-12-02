@@ -1066,8 +1066,11 @@ function Private.regionPrototype.AddExpandFunction(data, region, cloneId, parent
     region:SetScript("OnMouseDown", function()
       M33kAuras.PickDisplay(region.id, nil, true)
     end)
-    if region.GetFrameStrata and region:GetFrameStrata() == "TOOLTIP" then
-      region:SetFrameStrata("HIGH")
+    if region.GetFrameStrata then
+      local strata = region:GetFrameStrata()
+      if issecretvalue(strata) or strata == "TOOLTIP" then
+        region:SetFrameStrata("HIGH")
+      end
     end
   end
 
